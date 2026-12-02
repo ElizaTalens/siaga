@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+backend/venv/
+backend/models/*.pt
+!backend/models/.gitkeep
+
+node_modules/
+frontend/dist/
+
+.DS_Store
+
+# Bobot PyTorch tidak perlu di-hosting (server memakai deploy/siaga.onnx)
+*.pt
+.env
+.env.*
