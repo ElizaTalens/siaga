@@ -68,7 +68,10 @@ Permintaan `/api` diteruskan ke backend oleh Vite, jadi `VITE_API_URL` tidak per
 
 ## Hosting (satu layanan, frontend + backend)
 
-`Dockerfile` membangun frontend dan menjalankan FastAPI dengan ONNX Runtime (tanpa PyTorch).
+**Vercel**: `vercel.json` membangun frontend dan menjalankan `api/index.py` (FastAPI yang sama,
+dengan model ONNX) sebagai fungsi Python. Paketnya ada di `requirements.txt`.
+
+**Docker / Render**: `Dockerfile` membangun frontend dan menjalankan FastAPI dengan ONNX Runtime (tanpa PyTorch).
 `render.yaml` adalah konfigurasi untuk Render. Server memakai `deploy/siaga.onnx`; ekspor ulang
 file itu dari `best.pt` (`imgsz=640, nms=False`) kalau modelnya diganti.
 
